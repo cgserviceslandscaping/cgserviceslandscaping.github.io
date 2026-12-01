@@ -1215,22 +1215,9 @@ body.lightbox-open { overflow: hidden; }
     box-shadow: 0 0 18px rgba(228, 182, 50, 0.38);
 }
 
-.review-arrow[hidden] { display: none; }
-
-.review-empty {
-    grid-column: 1 / -1;
-    flex: 1 0 100%;
-    min-height: 220px;
-    display: grid;
-    place-items: center;
-    padding: 38px;
-    border: 1px solid rgba(214,169,58,0.55);
-    border-radius: 22px;
-    background: rgba(3,38,14,0.68);
-    color: #ffffff;
-    font-size: 20px;
-    line-height: 1.6;
-}
+.review-arrow[hidden],
+.reviews-stage[hidden],
+.review-dots[hidden] { display: none; }
 
 .review-form-card,
 .review-admin-panel {
@@ -2926,15 +2913,14 @@ document.getElementById("snowScheduleLink").addEventListener("click", () => {
         </p>
     </div>
 
-    <div class="reviews-stage">
+    <div id="reviewsStage" class="reviews-stage" hidden>
         <button id="reviewPrev" class="review-arrow review-arrow-prev" type="button" aria-label="Show previous reviews">&#8249;</button>
         <div id="reviewsGrid" class="reviews-cards" aria-live="polite">
-            <div class="review-empty"><div><strong>Find C&amp;G on Google</strong><p>View our business profile or share your experience using the form below.</p><a class="google-review-button" href="https://share.google/u9WdqA9qLWDiRNL0i" target="_blank" rel="noopener noreferrer">Find C&amp;G on Google ↗</a></div></div>
         </div>
         <button id="reviewNext" class="review-arrow review-arrow-next" type="button" aria-label="Show next reviews">&#8250;</button>
     </div>
 
-    <div id="reviewDots" class="review-dots" aria-label="Review pages"></div>
+    <div id="reviewDots" class="review-dots" aria-label="Review pages" hidden></div>
 
     <div class="review-form-card">
         <h3>Share Your Experience</h3>
@@ -3324,6 +3310,7 @@ const lightboxNext = document.getElementById("lightboxNext");
 const lightboxCounter = document.getElementById("lightboxCounter");
 const contactInbox = document.getElementById("contactInbox");
 const contactRequests = document.getElementById("contactRequests");
+const reviewsStage = document.getElementById("reviewsStage");
 const reviewsGrid = document.getElementById("reviewsGrid");
 const reviewPrev = document.getElementById("reviewPrev");
 const reviewNext = document.getElementById("reviewNext");
@@ -3552,8 +3539,8 @@ function buildReviewCarouselControls() {
     reviewDots.innerHTML = "";
 
     const hasReviews = reviewsGrid.querySelector(".review") !== null;
-    reviewPrev.hidden = reviewNext.hidden = !hasReviews;
-    if (!hasReviews) { requestAnimationFrame(updateReviewCarouselState); return; }
+    reviewsStage.hidden = reviewDots.hidden = reviewPrev.hidden = reviewNext.hidden = !hasReviews;
+    if (!hasReviews) return;
 
     for (let index = 0; index < 3; index += 1) {
         const dot = document.createElement("button");
@@ -3583,8 +3570,6 @@ window.addEventListener("resize", updateReviewCarouselState);
 buildReviewCarouselControls();
 
 async function loadApprovedReviews() {
-    reviewsGrid.innerHTML = '<div class="review-empty">Loading customer reviews...</div>';
-
     try {
         const approvedQuery = query(collection(db, "reviews"), where("status", "==", "approved"));
         const snapshot = await getDocs(approvedQuery);
@@ -3596,21 +3581,15 @@ async function loadApprovedReviews() {
             })
             .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
 
-        reviewsGrid.innerHTML = "";
-        if (approved.length === 0) {
-            reviewsGrid.innerHTML = "<div class=\"review-empty\"><div><strong>Find C&amp;G on Google</strong><p>View our business profile or share your experience using the form below.</p><a class=\"google-review-button\" href=\"https://share.google/u9WdqA9qLWDiRNL0i\" target=\"_blank\" rel=\"noopener noreferrer\">Find C&amp;G on Google \u2197</a></div></div>";
-            buildReviewCarouselControls();
-            return;
-        }
-
+        reviewsGrid.replaceChildren();
         approved.slice(0, 9).forEach((reviewData, index) => {
             reviewsGrid.appendChild(createReviewCard(reviewData, index));
         });
-        buildReviewCarouselControls();
-    } catch (error) {
-        reviewsGrid.innerHTML = "<div class=\"review-empty\"><div><strong>Find C&amp;G on Google</strong><p>View our business profile or share your experience using the form below.</p><a class=\"google-review-button\" href=\"https://share.google/u9WdqA9qLWDiRNL0i\" target=\"_blank\" rel=\"noopener noreferrer\">Find C&amp;G on Google \u2197</a></div></div>";
-        buildReviewCarouselControls();
+    } catch {
+        reviewsGrid.replaceChildren();
     }
+
+    buildReviewCarouselControls();
 }
 
 reviewForm.addEventListener("submit", async (event) => {
