@@ -2467,8 +2467,68 @@ footer a:hover { text-decoration: underline; }
 .season-aeration,.season-aeration:hover{background:linear-gradient(145deg,#394929,#1c2d1d)}
 @media(max-width:600px){.service-photo{height:210px}.seasonal-card{min-height:0}}
 
-/* Seasonal fall cleanup advertisement */
-.hero .fall-promo { margin:0 0 24px; padding:18px 20px; border:1px solid #e6c76a; border-left:5px solid #e6c76a; border-radius:14px; background:linear-gradient(120deg,rgba(104,57,15,.85),rgba(5,46,22,.96)); color:#fff; }
+/* Seasonal fall cleanup advertisement with Christmas lights */
+.hero .fall-promo {
+    position: relative;
+    isolation: isolate;
+    margin: 0 0 24px;
+    padding: 46px 20px 18px;
+    border: 1px solid #e6c76a;
+    border-left: 5px solid #e6c76a;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at top left, #582121, transparent 72%),
+                linear-gradient(120deg, #263627, #052e16);
+    color: #fff;
+}
+.fall-promo-lights {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 36px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    pointer-events: none;
+}
+.fall-promo-lights::before {
+    content: "";
+    position: absolute;
+    inset: 0 4% auto;
+    height: 17px;
+    border-bottom: 1px solid rgba(248, 231, 162, .55);
+    border-radius: 0 0 50% 50%;
+}
+.fall-promo-lights span {
+    --bulb-color: #ffdb82;
+    position: relative;
+    display: block;
+    width: 8px;
+    height: 12px;
+    margin-top: 14px;
+    border-radius: 4px 4px 50% 50%;
+    background: var(--bulb-color);
+    box-shadow: inset 1px 2px 2px rgba(255, 255, 255, .45),
+                0 0 10px var(--bulb-color);
+}
+.fall-promo-lights span:first-child,
+.fall-promo-lights span:last-child { margin-top: 9px; }
+.fall-promo-lights span:nth-child(3n + 2) { --bulb-color: #f98480; }
+.fall-promo-lights span:nth-child(3n) { --bulb-color: #9ae6b0; }
+.fall-promo-lights span::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background: #b59b61;
+}
+.hero .fall-promo .fall-promo-snowflake {
+    color: #fff0bf;
+    margin-right: .25em;
+}
 .fall-promo-label { display:block; color:#f8e7a2; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:7px; }
 .hero .fall-promo strong { display:block; font-family:Georgia,serif; font-size:clamp(25px,3vw,34px); line-height:1.1; color:#f8e7a2; }
 .hero .fall-promo p { font-size:15px; line-height:1.5; margin:9px 0 12px; }
@@ -2522,7 +2582,11 @@ footer a:hover { text-decoration: underline; }
 <section id="home" class="hero">
     <div class="hero-content">
         <aside class="fall-promo" aria-label="Fall cleanup seasonal offer">
-            <span class="fall-promo-label">🍁 Now booking fall cleanups</span>
+            <div class="fall-promo-lights" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="fall-promo-label"><span class="fall-promo-snowflake" aria-hidden="true">❄</span>Now booking fall cleanups</span>
             <strong>Enjoy the fall. Leave the leaves to us.</strong>
             <p>Leaf removal &amp; yard cleanup in Doylestown, Quakertown &amp; nearby communities.</p>
             <div class="fall-promo-links">
