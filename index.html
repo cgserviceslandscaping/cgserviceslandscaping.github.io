@@ -2467,23 +2467,96 @@ footer a:hover { text-decoration: underline; }
 .season-aeration,.season-aeration:hover{background:linear-gradient(145deg,#394929,#1c2d1d)}
 @media(max-width:600px){.service-photo{height:210px}.seasonal-card{min-height:0}}
 
-/* Seasonal fall cleanup advertisement with Christmas lights */
+/* Christmas styling for the seasonal promotion */
 .hero .fall-promo {
     position: relative;
     isolation: isolate;
     margin: 0 0 24px;
-    padding: 46px 20px 18px;
+    padding: 54px clamp(16px, 3vw, 32px) 22px;
     border: 1px solid #e6c76a;
     border-left: 5px solid #e6c76a;
     border-radius: 14px;
-    background: radial-gradient(ellipse at top left, #582121, transparent 72%),
-                linear-gradient(120deg, #263627, #052e16);
+    background: linear-gradient(90deg, #10291f 0%, #10291f 35%, rgba(16, 41, 31, .96) 55%, rgba(8, 28, 23, .22) 100%),
+                url("assets/snow-card.webp") right 47% / auto 145% no-repeat,
+                #10291f;
+    box-shadow: inset 0 0 0 3px rgba(247, 214, 132, .11);
     color: #fff;
+}
+.fall-promo-greeting {
+    display: block;
+    margin: 0 0 13px;
+    color: #ffe5a2;
+    font-family: Georgia, serif;
+    font-size: clamp(1.25rem, 2.7vw, 1.875rem);
+    font-style: italic;
+    line-height: 1.18;
+}
+.fall-promo-ornaments {
+    position: absolute;
+    top: 0;
+    right: clamp(10px, 4%, 32px);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(8px, 1.6vw, 18px);
+    pointer-events: none;
+}
+.fall-promo-ornaments span {
+    --ornament-top: 48px;
+    --ornament-size: clamp(24px, 4vw, 46px);
+    --ornament-light: #ffb995;
+    --ornament-color: #ad2632;
+    --ornament-shadow: #551220;
+    position: relative;
+    width: var(--ornament-size);
+    height: var(--ornament-size);
+    margin-top: var(--ornament-top);
+    border: 1px solid rgba(255, 235, 168, .55);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 22%, var(--ornament-light), var(--ornament-color) 47%, var(--ornament-shadow) 90%);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .52);
+}
+.fall-promo-ornaments span::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - 1px);
+    width: 1px;
+    height: var(--ornament-top);
+    background: #f2d183;
+}
+.fall-promo-ornaments span::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 5px;
+    border-radius: 2px 2px 0 0;
+    background: #e8c674;
+}
+.fall-promo-ornaments span:nth-child(2) {
+    --ornament-top: 82px;
+    --ornament-light: #fff2b0;
+    --ornament-color: #c68c2f;
+    --ornament-shadow: #79470d;
+}
+.fall-promo-ornaments span:nth-child(3) { --ornament-top: 34px; }
+.fall-promo-content { position: relative; max-width: 72%; }
+@media (max-width: 650px) {
+    .hero .fall-promo {
+        background-image: linear-gradient(90deg, #10291f 12%, rgba(16, 41, 31, .94) 65%, rgba(8, 28, 23, .70)),
+                          url("assets/snow-card.webp");
+    }
+    .fall-promo-content { max-width: none; }
+    .fall-promo-greeting { max-width: calc(100% - 62px); }
+    .fall-promo-ornaments span { --ornament-top: 33px; }
+    .fall-promo-ornaments span:nth-child(2) { --ornament-top: 54px; }
+    .fall-promo-ornaments span:nth-child(3) { display: none; }
 }
 .fall-promo-lights {
     position: absolute;
     top: 0;
-    right: 0;
+    right: 24%;
     left: 0;
     height: 36px;
     display: flex;
@@ -2586,12 +2659,16 @@ footer a:hover { text-decoration: underline; }
                 <span></span><span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span>
             </div>
-            <span class="fall-promo-label"><span class="fall-promo-snowflake" aria-hidden="true">❄</span>Now booking fall cleanups</span>
-            <strong>Enjoy the fall. Leave the leaves to us.</strong>
-            <p>Leaf removal &amp; yard cleanup in Doylestown, Quakertown &amp; nearby communities.</p>
-            <div class="fall-promo-links">
-                <a class="fall-promo-cta" href="#contact">Get a Free Fall Cleanup Estimate →</a>
-                <a href="leaf-cleanup-bucks-county.html">Explore Fall Cleanup</a>
+            <div class="fall-promo-ornaments" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="fall-promo-content">
+                <span class="fall-promo-greeting">Merry Christmas from C&amp;G</span>
+                <span class="fall-promo-label"><span class="fall-promo-snowflake" aria-hidden="true">❄</span>Now booking fall cleanups</span>
+                <strong>Enjoy the fall. Leave the leaves to us.</strong>
+                <p>Leaf removal &amp; yard cleanup in Doylestown, Quakertown &amp; nearby communities.</p>
+                <div class="fall-promo-links">
+                    <a class="fall-promo-cta" href="#contact">Get a Free Fall Cleanup Estimate →</a>
+                    <a href="leaf-cleanup-bucks-county.html">Explore Fall Cleanup</a>
+                </div>
             </div>
         </aside>
 
