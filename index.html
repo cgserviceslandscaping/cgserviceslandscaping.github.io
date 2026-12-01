@@ -2603,6 +2603,23 @@ footer a:hover { text-decoration: underline; }
     margin-right: .25em;
 }
 .fall-promo-label { display:block; color:#f8e7a2; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:7px; }
+.fall-promo-snow-link {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 0 13px;
+    padding: 8px 12px;
+    border: 1px solid #f8e7a2;
+    border-radius: 8px;
+    background: #752333;
+    color: #fff5d7;
+    font-size: .875rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.fall-promo-snow-link:hover { background: #8e2b3e; }
+.fall-promo-snow-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .hero .fall-promo strong { display:block; font-family:Georgia,serif; font-size:clamp(25px,3vw,34px); line-height:1.1; color:#f8e7a2; }
 .hero .fall-promo p { font-size:15px; line-height:1.5; margin:9px 0 12px; }
 .fall-promo-links { display:flex; gap:12px 18px; align-items:center; flex-wrap:wrap; }
@@ -2663,6 +2680,7 @@ footer a:hover { text-decoration: underline; }
             <div class="fall-promo-content">
                 <span class="fall-promo-greeting">Merry Christmas from C&amp;G</span>
                 <span class="fall-promo-label"><span class="fall-promo-snowflake" aria-hidden="true">❄</span>Now booking fall cleanups</span>
+                <a id="snowScheduleLink" class="fall-promo-snow-link" href="#contact">Request a Spot on Our Snow Removal Schedule</a>
                 <strong>Enjoy the fall. Leave the leaves to us.</strong>
                 <p>Leaf removal &amp; yard cleanup in Doylestown, Quakertown &amp; nearby communities.</p>
                 <div class="fall-promo-links">
@@ -2691,6 +2709,11 @@ footer a:hover { text-decoration: underline; }
     </div>
 </section>
 <!-- ==================== END: PART 4 — HOME / HERO ==================== -->
+<script>
+document.getElementById("snowScheduleLink").addEventListener("click", () => {
+    document.getElementById("contactService").value = "Snow Removal";
+});
+</script>
 
 <!-- ==================== START: PART 5 — ABOUT ==================== -->
 <section id="about" class="about-section">
